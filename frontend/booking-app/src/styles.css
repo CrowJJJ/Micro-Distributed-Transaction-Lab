@@ -1,0 +1,13 @@
+body {
+  margin: 0;
+  font-family: 'Space Grotesk', system-ui;
+}
+
+a {
+  color: inherit;
+}
+
+.list {
+  display: grid;
+  gap: 1rem;
+}

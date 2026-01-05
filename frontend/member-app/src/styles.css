@@ -1,0 +1,43 @@
+:root {
+  font-family: 'Space Grotesk', system-ui;
+}
+
+body {
+  margin: 0;
+}
+
+.member-app {
+  color: #111827;
+  background: #f8fafc;
+  border-radius: 1rem;
+  padding: 1.5rem;
+}
+
+.member-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.member-card {
+  border-radius: 0.75rem;
+  border: 1px solid #e5e7eb;
+  padding: 1rem;
+  background: white;
+}
+
+.member-card header {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+}
+
+.error {
+  color: #dc2626;
+}
+
+.event-log {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #4b5563;
+}
