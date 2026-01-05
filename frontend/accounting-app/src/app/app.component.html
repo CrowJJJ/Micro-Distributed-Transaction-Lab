@@ -1,0 +1,25 @@
+<section class="accounting-app">
+  <header>
+    <h2>會計服務儀表板</h2>
+    <p>即時監看 2PC 狀態</p>
+  </header>
+
+  <button type="button" (click)="loadTransactions()">重新整理</button>
+
+  <p *ngIf="loading()">同步中...</p>
+  <p class="error" *ngIf="error()">{{ error() }}</p>
+
+  <div class="grid" *ngIf="!loading()">
+    <article class="card" *ngFor="let tx of transactions()">
+      <header>
+        <h3>{{ tx.transactionId }}</h3>
+        <span>{{ tx.status }}</span>
+      </header>
+      <p>{{ tx.description }}</p>
+      <footer>
+        <strong>${{ tx.amount }}</strong>
+        <small>{{ tx.updatedAt || 'pending' }}</small>
+      </footer>
+    </article>
+  </div>
+</section>

@@ -1,0 +1,105 @@
+version: '3.8'
+
+services:
+  # MQTT Broker (RabbitMQ with MQTT plugin)
+  rabbitmq:
+    image: rabbitmq:3.12-management
+    container_name: mqtt-broker
+    ports:
+      - "1883:1883"    # MQTT
+      - "15672:15672"  # Management UI
+      - "5672:5672"    # AMQP
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    networks:
+      - microservices-network
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # API Gateway (Go)
+  api-gateway:
+    build:
+      context: ../services/api-gateway
+      dockerfile: Dockerfile
+    container_name: api-gateway
+    ports:
+      - "8080:8080"
+    environment:
+      MQTT_BROKER: tcp://rabbitmq:1883
+      PORT: 8080
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - microservices-network
+    restart: unless-stopped
+
+  # Accounting Service (.NET)
+  # accounting-service:
+  #   build:
+  #     context: ../services/accounting-service
+  #     dockerfile: Dockerfile
+  #   container_name: accounting-service
+  #   ports:
+  #     - "5000:5000"
+  #   environment:
+  #     ASPNETCORE_ENVIRONMENT: Development
+  #     ASPNETCORE_URLS: http://+:5000
+  #     Mqtt__BrokerAddress: rabbitmq
+  #     Mqtt__Port: 1883
+  #   depends_on:
+  #     rabbitmq:
+  #       condition: service_healthy
+  #   networks:
+  #     - microservices-network
+  #   restart: unless-stopped
+
+  # Member Service (Python)
+  member-service:
+    build:
+      context: ../services/member-service
+      dockerfile: Dockerfile
+    container_name: member-service
+    ports:
+      - "5001:5001"
+    environment:
+      MQTT_BROKER: rabbitmq
+      MQTT_PORT: 1883
+      PORT: 5001
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - microservices-network
+    restart: unless-stopped
+
+  # Booking Service (Node.js)
+  booking-service:
+    build:
+      context: ../services/booking-service
+      dockerfile: Dockerfile
+    container_name: booking-service
+    ports:
+      - "5002:5002"
+    environment:
+      MQTT_BROKER: mqtt://rabbitmq:1883
+      PORT: 5002
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - microservices-network
+    restart: unless-stopped
+
+volumes:
+  rabbitmq_data:
+
+networks:
+  microservices-network:
+    driver: bridge

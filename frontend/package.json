@@ -1,0 +1,20 @@
+{
+  "name": "micro-frontend-workspace",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Workspace hosting shell portal and React/Vue/Angular micro apps",
+  "workspaces": [
+    "shell-portal",
+    "member-app",
+    "booking-app",
+    "accounting-app"
+  ],
+  "scripts": {
+    "dev:shell": "pnpm --filter shell-portal dev",
+    "dev:member": "pnpm --filter member-app dev",
+    "dev:booking": "pnpm --filter booking-app dev",
+    "dev:accounting": "pnpm --filter accounting-app start",
+    "build": "pnpm -r build",
+    "lint": "pnpm -r lint || true"
+  }
+}

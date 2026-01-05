@@ -1,0 +1,5 @@
+packages:
+  - 'shell-portal'
+  - 'member-app'
+  - 'booking-app'
+  - 'accounting-app'
